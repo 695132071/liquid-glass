@@ -3494,6 +3494,21 @@ export const CHANGE_KINDS: ChangeKind[] = ['new', 'improved', 'fixed', 'removed'
 
 const EVERY_RELEASE: Release[] = [
   {
+    version: '3.4.20',
+    date: '2026-12-14',
+    title: t('Slide to Confirm: disabling the track stops a slide in progress.', 'Slide to Confirm: devre dışı bırakılan çubukta kaydırma duruyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'slide-to-confirm',
+        text: t(
+          'If the track is disabled during a drag or a key press, the thumb goes back without calling `onConfirm`. An action that has already started still runs to completion.',
+          'Sürüklerken ya da bir tuşa basarken çubuk devre dışı bırakılırsa tutamak `onConfirm` çağrılmadan geri dönüyor. Başlamış bir işlem ise tamamlanıyor.',
+        ),
+      },
+    ],
+  },
+  {
     version: '3.4.19',
     date: '2026-12-14',
     title: t('Slider: the thumb follows the same steps as the arrow keys.', 'Slider: tutamak ok tuşlarıyla aynı adımları izliyor.'),
