@@ -3494,6 +3494,21 @@ export const CHANGE_KINDS: ChangeKind[] = ['new', 'improved', 'fixed', 'removed'
 
 const EVERY_RELEASE: Release[] = [
   {
+    version: '3.4.24',
+    date: '2026-12-16',
+    title: t('Search: the line under the field goes with the last letter.', 'Search: alanın altındaki çizgi son harfle birlikte gidiyor.'),
+    changes: [
+      {
+        kind: 'improved',
+        page: 'search',
+        text: t(
+          'Clear the field and the line under it fades out at once (200 ms, opacity only). It used to stay until the glass had shut over the results.',
+          'Alanı boşaltınca altındaki çizgi hemen soluyor (200 ms, yalnız opaklık). Eskiden cam sonuçların üstüne kapanana kadar kalıyordu.',
+        ),
+      },
+    ],
+  },
+  {
     version: '3.4.23',
     date: '2026-12-14',
     title: t('Date Reel: the mouse wheel works with reduced motion.', 'Date Reel: hareket azaltıldığında da fare tekerleği çalışıyor.'),
