@@ -2365,7 +2365,7 @@ const popup = useGlassPopup({ opening: 'morph' })
           { name: 'layers[].search', type: '(query: string, signal: AbortSignal) => Promise<GlassSearchItem[]>', description: t('Results that take a while. Aborted when the text changes; what it resolves with is ranked, not filtered again.', 'Zaman alan sonuçlar. Yazı değişince iptal edilir; döndürdükleri yeniden süzülmez, yalnızca sıralanır.') },
           { name: 'label', type: 'string', description: t('The field\'s accessible name.', 'Alanın erişilebilir adı.') },
           { name: 'placeholder', type: 'string', description: t('Shown while the field is empty. One too long for the field flows through it without end, as a marquee does.', 'Alan boşken görünür. Alana sığmayacak kadar uzunsa, kayan yazı gibi durmadan içinden akar.') },
-          { name: 'onAction', type: '(item, layer) => unknown', description: t('Called when a result is chosen (Enter or a press). Return a promise and the result stays pending until it settles; then the field empties.', 'Bir sonuç seçildiğinde (Enter ya da basış) çağrılır. Promise döndürürsen sonuç, o tamamlanana kadar beklemede kalır; sonra alan boşalır.') },
+          { name: 'onAction', type: '(item, layer) => unknown', description: t('Called when a result is chosen (Enter or a press). Return a promise to keep the result pending. Success clears the field unless you have started another search.', 'Bir sonuç seçildiğinde (Enter ya da basış) çağrılır. Promise döndürürsen sonuç beklemede kalır. İşlem başarıyla tamamlandığında yeni bir aramaya başlamadıysan alan boşalır.') },
           { name: 'onQueryChange', type: '(query: string) => void', description: t('Called with the text as it changes.', 'Yazı değiştikçe onunla çağrılır.') },
           { name: 'defaultLayer', type: 'string | null', default: 'null', description: t('The layer the field looks in alone at first. `null` = every layer.', 'Alanın başta tek başına aradığı katman. `null` = bütün katmanlar.') },
           { name: 'onLayerChange', type: '(layer: string | null) => void', description: t('Called when one layer is chosen or let go.', 'Bir katman seçildiğinde ya da bırakıldığında çağrılır.') },
@@ -3493,6 +3493,125 @@ export type Release = {
 export const CHANGE_KINDS: ChangeKind[] = ['new', 'improved', 'fixed', 'removed']
 
 const EVERY_RELEASE: Release[] = [
+  {
+    version: '3.4.26',
+    date: '2026-12-16',
+    title: t('Glass draws an inline box that wraps line by line.', 'Cam, satır atlayan bir satır içi kutuyu satır satır çiziyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        text: t(
+          'A highlight, an inline code chip or a link underlined with a bottom border that runs over several lines is drawn under the glass as the page draws it: each line its own piece, the ends closed, every line underlined. It used to be one box around all the lines, over the words before and after it. With `box-decoration-break: clone` each line is a whole box. Thanks to HEOJUNFO.',
+          'Birden çok satıra yayılan bir vurgu, satır içi bir kod kutusu ya da alt kenarla çizilmiş bir bağlantı, camın altında sayfadaki gibi çiziliyor: her satır kendi parçası, uçlar kapalı, her satırın altı çizili. Eskiden bütün satırları saran tek bir kutuydu ve önceki ve sonraki sözcüklerin üstüne taşıyordu. `box-decoration-break: clone` ile her satır ayrı bir kutu. Teşekkürler HEOJUNFO.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.25',
+    date: '2026-12-16',
+    title: t('Long Select lists scroll sooner.', 'Uzun Select listeleri daha erken kaydırılabiliyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'select',
+        text: t(
+          'After the first eight options start to rise, the remaining options rise together with the eighth. Long lists can be scrolled as soon as this short animation ends.',
+          'İlk sekiz seçenek sırayla yükselmeye başlıyor. Kalan seçenekler sekizinciyle birlikte yükseliyor ve bu kısa animasyon bitince uzun listeler kaydırılabiliyor.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.24',
+    date: '2026-12-16',
+    title: t('Search: the line under the field goes with the last letter.', 'Search: alanın altındaki çizgi son harfle birlikte gidiyor.'),
+    changes: [
+      {
+        kind: 'improved',
+        page: 'search',
+        text: t(
+          'Clear the field and the line under it fades out at once (200 ms, opacity only). It used to stay until the glass had shut over the results.',
+          'Alanı boşaltınca altındaki çizgi hemen soluyor (200 ms, yalnız opaklık). Eskiden cam sonuçların üstüne kapanana kadar kalıyordu.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.23',
+    date: '2026-12-14',
+    title: t('Date Reel: the mouse wheel works with reduced motion.', 'Date Reel: hareket azaltıldığında da fare tekerleği çalışıyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'date-reel',
+        text: t(
+          'With reduced motion on, the mouse wheel now moves straight from one entry to the next. Small turns still add up, and the field takes the value once scrolling stops.',
+          'Hareket azaltıldığında fare tekerleği artık bir değerden diğerine doğrudan geçiyor. Küçük kaydırmalar yine birikiyor ve kaydırma durunca alan son değeri alıyor.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.22',
+    date: '2026-12-14',
+    title: t('Search: a late result leaves the next search alone.', 'Search: geç tamamlanan işlem yeni aramayı silmiyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'search',
+        text: t(
+          'Choose a result and start typing again while its action runs. When that action succeeds, the new text and its results stay in the field.',
+          'Bir sonuç seçip işlemi sürerken yeniden yazmaya başlarsanız işlem başarıyla tamamlandığında yeni metin ve sonuçları alanda kalıyor.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.21',
+    date: '2026-12-14',
+    title: t('Action Button: starting over also drops the old page change.', 'Action Button: baştan başlayınca önceki sayfa değişikliği de iptal ediliyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'action-button',
+        text: t(
+          'Change `resetKey` while an action is pending or while the wave gathers and its `sweep.change` no longer takes you to another page when the old action succeeds.',
+          'İşlem sürerken ya da dalga toplanırken `resetKey` değişirse önceki işlem başarıyla sonuçlandığında `sweep.change` artık sizi başka bir sayfaya götürmüyor.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.20',
+    date: '2026-12-14',
+    title: t('Slide to Confirm: disabling the track stops a slide in progress.', 'Slide to Confirm: devre dışı bırakılan çubukta kaydırma duruyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'slide-to-confirm',
+        text: t(
+          'If the track is disabled during a drag or a key press, the thumb goes back without calling `onConfirm`. An action that has already started still runs to completion.',
+          'Sürüklerken ya da bir tuşa basarken çubuk devre dışı bırakılırsa tutamak `onConfirm` çağrılmadan geri dönüyor. Başlamış bir işlem ise tamamlanıyor.',
+        ),
+      },
+    ],
+  },
+  {
+    version: '3.4.19',
+    date: '2026-12-14',
+    title: t('Slider: the thumb follows the same steps as the arrow keys.', 'Slider: tutamak ok tuşlarıyla aynı adımları izliyor.'),
+    changes: [
+      {
+        kind: 'fixed',
+        page: 'slider',
+        text: t(
+          'With `min={1}` and `step={2}`, a press or drag now picks 1, 3, 5 and so on. The number beside the label shows fractional steps too, just as the form submits them.',
+          '`min={1}` ve `step={2}` ile basınca ya da sürükleyince artık 1, 3, 5 diye ilerleniyor. Etiketin yanındaki sayı da kesirli adımları formun gönderdiği gibi gösteriyor.',
+        ),
+      },
+    ],
+  },
   {
     version: '3.4.18',
     date: '2026-12-12',
